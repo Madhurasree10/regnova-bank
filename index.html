@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REGNOVA BANK | Digital Banking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="crown">♛</div>
+    <h1>REGNOVA <span>BANK</span></h1>
+    <p class="tagline">REDEFINING DIGITAL BANKING</p>
+    <div class="gold-line"></div>
+    <h2>Welcome Back</h2>
+    <p class="muted">Access your premium banking account</p>
+    <div class="account-holder">
+      <small>ACCOUNT HOLDER</small>
+      <strong>Madhurasree R</strong>
+    </div>
+    <label for="pinInput">ENTER YOUR ATM PIN</label>
+    <input id="pinInput" type="password" maxlength="4" inputmode="numeric" placeholder="••••">
+    <p id="loginError" class="error"></p>
+    <button class="primary-btn full" onclick="login()">UNLOCK ACCOUNT</button>
+    <p class="secure-note">♢ Secure Account Access</p>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">♛</div>
+      <h2>REGNOVA</h2>
+      <small>BANK</small>
+    </div>
+
+    <p class="menu-title">MAIN MENU</p>
+    <nav>
+      <button class="nav-btn active" onclick="showPage('dashboard',this)">⌂ Dashboard</button>
+      <button class="nav-btn" onclick="showPage('transactions',this)">⇄ Transactions</button>
+      <button class="nav-btn" onclick="showPage('transfer',this)">↗ Fund Transfer</button>
+      <button class="nav-btn" onclick="showPage('deposit',this)">＋ Deposit</button>
+      <button class="nav-btn" onclick="showPage('withdraw',this)">－ Withdraw</button>
+    </nav>
+
+    <p class="menu-title">PREMIUM SERVICES</p>
+    <nav>
+      <button class="nav-btn" onclick="showPage('analytics',this)">▥ Analytics</button>
+      <button class="nav-btn" onclick="showPage('card',this)">▣ Virtual Card</button>
+      <button class="nav-btn" onclick="showPage('notifications',this)">♧ Notifications <span id="notificationCount" class="count"></span></button>
+      <button class="nav-btn" onclick="showPage('statements',this)">▤ Statements</button>
+      <button class="nav-btn" onclick="showPage('savings',this)">◎ Savings Goals</button>
+      <button class="nav-btn" onclick="showPage('beneficiaries',this)">♙ Beneficiaries</button>
+    </nav>
+
+    <p class="menu-title">ACCOUNT</p>
+    <nav>
+      <button class="nav-btn" onclick="showPage('profile',this)">♟ My Profile</button>
+      <button class="nav-btn" onclick="showPage('security',this)">⚿ Security Centre</button>
+      <button class="nav-btn" onclick="showPage('settings',this)">⚙ Settings</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="nav-btn" onclick="toggleTheme()">◐ Change Theme</button>
+      <button class="nav-btn logout-btn" onclick="logout()">⇥ Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">REGNOVA BANK / DIGITAL BANKING</p>
+        <h2 id="pageTitle">Dashboard</h2>
+      </div>
+      <div class="user-chip">
+        <div class="avatar">MR</div>
+        <div><strong>Madhurasree R</strong><small>Premium Account</small></div>
+      </div>
+    </header>
+
+    <section id="dashboard" class="page active-page">
+      <div class="welcome-row">
+        <div><h2>Welcome back, Madhurasree!</h2><p class="muted">Here is your account overview.</p></div>
+        <span class="status-pill">● ACCOUNT ACTIVE</span>
+      </div>
+      <div class="balance-card">
+        <div>
+          <p>AVAILABLE BALANCE</p>
+          <h1 id="balance">₹10,000.00</h1>
+          <small>Account reference •••• 4829</small>
+        </div>
+        <div class="balance-symbol">♛</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><span>Total Transactions</span><h2 id="transactionCount">0</h2><small>All account activity</small></div>
+        <div class="stat-card"><span>Total Income</span><h2 id="dashboardIncome">₹0.00</h2><small>Credits received</small></div>
+        <div class="stat-card"><span>Total Expenses</span><h2 id="dashboardExpense">₹0.00</h2><small>Debits recorded</small></div>
+      </div>
+      <div class="quick-actions">
+        <button onclick="showPage('deposit')">＋ Deposit</button>
+        <button onclick="showPage('withdraw')">－ Withdraw</button>
+        <button onclick="showPage('transfer')">↗ Transfer</button>
+        <button onclick="showPage('statements')">▤ Statement</button>
+      </div>
+      <div class="panel">
+        <div class="panel-heading"><h3>Recent Transactions</h3><button class="text-btn" onclick="showPage('transactions')">View All →</button></div>
+        <div id="recentTransactions"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-heading"><h3>Savings Goals Overview</h3><button class="text-btn" onclick="showPage('savings')">Manage →</button></div>
+        <div id="dashboardSavings"></div>
+      </div>
+    </section>
+
+    <section id="transactions" class="page">
+      <div class="panel">
+        <div class="panel-heading"><h3>Transaction History</h3><input id="searchTransaction" class="search-input" placeholder="Search transactions..." oninput="renderTransactions()"></div>
+        <div id="allTransactions"></div>
+        <button class="secondary-btn" onclick="downloadStatement()">Download CSV</button>
+      </div>
+    </section>
+
+    <section id="deposit" class="page">
+      <div class="form-panel">
+        <h2>Cash Deposit</h2><p class="muted">Add funds to your account.</p>
+        <label>Deposit Amount (₹)</label><input id="depositAmount" type="number" min="1" placeholder="Enter amount">
+        <button class="primary-btn" onclick="depositMoney()">Confirm Deposit</button>
+      </div>
+    </section>
+
+    <section id="withdraw" class="page">
+      <div class="form-panel">
+        <h2>ATM Cash Withdrawal</h2><p class="muted">Withdraw from your available balance.</p>
+        <label>Withdrawal Amount (₹)</label><input id="withdrawAmount" type="number" min="1" placeholder="Enter amount">
+        <button class="primary-btn" onclick="withdrawMoney()">Withdraw Cash</button>
+      </div>
+    </section>
+
+    <section id="transfer" class="page">
+      <div class="form-panel">
+        <h2>Fund Transfer</h2><p class="muted">Transfer funds to a saved beneficiary or enter details manually.</p>
+        <label>Select Beneficiary</label><select id="transferBeneficiary"><option value="">Choose beneficiary (optional)</option></select>
+        <label>Beneficiary Name</label><input id="beneficiary" placeholder="Enter account holder name">
+        <label>Account Reference</label><input id="accountReference" placeholder="Enter account reference">
+        <label>Transfer Amount (₹)</label><input id="transferAmount" type="number" min="1" placeholder="Enter amount">
+        <button class="primary-btn" onclick="transferMoney()">Confirm Transfer</button>
+      </div>
+    </section>
+
+    <section id="analytics" class="page">
+      <div class="stats-grid">
+        <div class="stat-card"><span>Total Income</span><h2 id="totalIncome">₹0</h2></div>
+        <div class="stat-card"><span>Total Expenses</span><h2 id="totalExpense">₹0</h2></div>
+        <div class="stat-card"><span>Net Activity</span><h2 id="netActivity">₹0</h2></div>
+      </div>
+      <div class="panel"><h3>Monthly Financial Activity</h3><div id="analyticsChart" class="chart"></div></div>
+      <div class="panel"><h3>Spending Summary</h3><div id="spendingSummary"></div></div>
+    </section>
+
+    <section id="card" class="page">
+      <div class="panel">
+        <h2>Virtual ATM Card</h2><p class="muted">Your simulated REGNOVA virtual card.</p>
+        <div class="virtual-card">
+          <div class="virtual-card-top"><strong>♛ REGNOVA</strong><span>VISA</span></div>
+          <div class="chip"></div>
+          <h2>•••• &nbsp; •••• &nbsp; •••• &nbsp; 4829</h2>
+          <div class="virtual-card-bottom"><span>MADHURASREE R</span><span>VIRTUAL</span></div>
+        </div>
+        <p id="cardStatus" class="status-pill">● CARD ACTIVE</p>
+        <button id="cardToggle" class="primary-btn" onclick="toggleCard()">Freeze Card</button>
+      </div>
+    </section>
+
+    <section id="notifications" class="page">
+      <div class="panel">
+        <div class="panel-heading"><h3>Notification Centre</h3><button class="secondary-btn" onclick="clearNotifications()">Clear All</button></div>
+        <div id="notificationList"></div>
+      </div>
+    </section>
+
+    <section id="statements" class="page">
+      <div class="form-panel">
+        <h2>Account Statements</h2><p class="muted">Choose a date range to prepare your statement.</p>
+        <label>From Date</label><input type="date" id="statementFrom">
+        <label>To Date</label><input type="date" id="statementTo">
+        <button class="primary-btn" onclick="generateStatement()">Generate Statement</button>
+        <button class="secondary-btn" onclick="downloadStatement()">Download CSV</button>
+      </div>
+      <div class="panel" id="statementPreview"></div>
+    </section>
+
+    <section id="savings" class="page">
+      <div class="form-panel">
+        <h2>Create Savings Goal</h2>
+        <label>Goal Name</label><input id="goalName" placeholder="e.g. New Laptop">
+        <label>Target Amount (₹)</label><input id="goalTarget" type="number" min="1" placeholder="Target amount">
+        <label>Already Saved (₹)</label><input id="goalSaved" type="number" min="0" value="0">
+        <button class="primary-btn" onclick="addSavingsGoal()">Create Goal</button>
+      </div>
+      <div class="panel"><h3>Your Savings Goals</h3><div id="savingsList"></div></div>
+    </section>
+
+    <section id="beneficiaries" class="page">
+      <div class="form-panel">
+        <h2>Add Beneficiary</h2>
+        <label>Beneficiary Name</label><input id="newBeneficiaryName" placeholder="Full name">
+        <label>Account Reference</label><input id="newBeneficiaryAccount" placeholder="Account reference">
+        <button class="primary-btn" onclick="addBeneficiary()">Add Beneficiary</button>
+      </div>
+      <div class="panel"><h3>Saved Beneficiaries</h3><div id="beneficiaryList"></div></div>
+    </section>
+
+    <section id="profile" class="page">
+      <div class="panel">
+        <h2>Account Profile</h2>
+        <div class="profile-row"><span>Account Holder</span><strong>Madhurasree R</strong></div>
+        <div class="profile-row"><span>Bank</span><strong>REGNOVA BANK</strong></div>
+        <div class="profile-row"><span>Account Reference</span><strong>•••• 4829</strong></div>
+        <div class="profile-row"><span>Account Type</span><strong>Premium Savings</strong></div>
+        <div class="profile-row"><span>Account Status</span><strong class="green">Active</strong></div>
+      </div>
+    </section>
+
+    <section id="security" class="page">
+      <div class="panel">
+        <h2>Security Centre</h2>
+        <p class="muted">This page displays activity recorded in this browser only.</p>
+        <div id="securityCardStatus"></div>
+        <h3>Recent Login Activity</h3><div id="loginHistory"></div>
+      </div>
+    </section>
+
+    <section id="settings" class="page">
+      <div class="form-panel">
+        <h2>Change ATM PIN</h2>
+        <label>Current PIN</label><input id="oldPin" type="password" maxlength="4" inputmode="numeric">
+        <label>New PIN</label><input id="newPin" type="password" maxlength="4" inputmode="numeric">
+        <button class="primary-btn" onclick="changePin()">Update PIN</button>
+      </div>
+      <div class="panel"><h3>Account Preferences</h3><button class="secondary-btn" onclick="toggleTheme()">Switch Theme</button><button class="danger-btn" onclick="resetDemo()">Reset Account Data</button></div>
+    </section>
+
+    <div id="receiptPrint"></div>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
+
